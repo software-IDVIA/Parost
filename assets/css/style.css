@@ -187,7 +187,7 @@
       top: 100px;
       max-height: calc(100vh - 120px);
       overflow-y: auto;
-      /* Using a lighter style or no background for sidebar to match typical layout, but Apple cards are nice */
+      padding-bottom: 60px;
     }
 
     .sidebar h3 {
