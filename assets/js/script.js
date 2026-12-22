@@ -1,3 +1,8 @@
+// Detectar ?source=appios y desactivar la transparencia del header
+if (new URLSearchParams(window.location.search).get('source') === 'appios') {
+  document.documentElement.classList.add('source-appios');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Limpiar el hash de la URL
   if (window.location.hash) {
@@ -15,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const parts = window.location.pathname.split('/').filter(Boolean);
     const m = (parts.pop() || '').match(/^(en|es)(\.html)?$/);
     const currentLang = m ? m[1] : 'es';
-    const goTo = (lang) => lang + '.html';
+    const goTo = (lang) => lang + '.html' + window.location.search;
 
     // Inicializar UI del selector
     options.forEach(opt => {

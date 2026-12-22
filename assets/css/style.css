@@ -46,6 +46,18 @@
       justify-content: center;
     }
     
+    /* Abierto desde la app iOS (?source=appios): header sin transparencia */
+    html.source-appios .top-nav {
+      background: #ffffff;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    html.source-appios .brand .logo-icon,
+    html.source-appios .brand .app-name {
+      visibility: hidden;
+    }
+
     .nav-container {
       width: 100%;
       max-width: 1080px;
