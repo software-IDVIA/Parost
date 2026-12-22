@@ -11,22 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const options = menu ? menu.querySelectorAll('li') : [];
 
   if (trigger && menu) {
-    const path = window.location.pathname;
-    const fileName = path.split('/').pop() || 'privacidad.html';
-    
-    // Mapeo de archivos según idioma
-    const langMap = {
-      'privacidad.html': { lang: 'es', targetEn: 'privacy.html', targetEs: 'privacidad.html' },
-      'privacy.html':    { lang: 'en', targetEn: 'privacy.html', targetEs: 'privacidad.html' },
-      'terminos.html':   { lang: 'es', targetEn: 'terms.html',   targetEs: 'terminos.html' },
-      'terms.html':      { lang: 'en', targetEn: 'terms.html',   targetEs: 'terminos.html' },
-      'ayuda.html':      { lang: 'es', targetEn: 'help.html',    targetEs: 'ayuda.html' },
-      'help.html':       { lang: 'en', targetEn: 'help.html',    targetEs: 'ayuda.html' }
-    };
-
-    // Fallback a privacidad.html si no se reconoce
-    const fileInfo = langMap[fileName] || langMap['privacidad.html'];
-    const currentLang = fileInfo.lang;
+    // URLs del tipo /<seccion>/<idioma>.html (p. ej. /privacy/es.html)
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    const m = (parts.pop() || '').match(/^(en|es)(\.html)?$/);
+    const currentLang = m ? m[1] : 'es';
+    const goTo = (lang) => lang + '.html';
 
     // Inicializar UI del selector
     options.forEach(opt => {
@@ -49,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
       option.addEventListener('click', () => {
         const selectedLang = option.getAttribute('data-value');
         if (selectedLang !== currentLang) {
-          window.location.href = selectedLang === 'en' ? fileInfo.targetEn : fileInfo.targetEs;
+          window.location.href = goTo(selectedLang);
         } else {
           menu.classList.remove('open');
           trigger.setAttribute('aria-expanded', 'false');
